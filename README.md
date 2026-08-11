@@ -128,5 +128,13 @@ way.
 - The files under `test-vectors/positive/` and `verifier/nomos_repro_verify.py`
   are byte-identical copies of those published artifacts.
 
+## License
+
+- Software and configuration: Apache License 2.0 — see [`LICENSE`](LICENSE).
+- Documentation and reference vectors: Creative Commons Attribution 4.0
+  International — see [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+- The exact file-level scope of each license is defined in
+  [`LICENSING.md`](LICENSING.md).
+
 Maintained by FeedOracle Technologies · [SECURITY.md](SECURITY.md) ·
 [CONTRIBUTING.md](CONTRIBUTING.md) · [Claim boundary](docs/claim-boundary.md)

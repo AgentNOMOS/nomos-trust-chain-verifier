@@ -23,3 +23,12 @@ Ground rules:
 - No PR may add a secret, a private key, wallet code, or a call to the paid
   route in CI.
 - Tests must pass offline: `python3 tests/run_vectors.py` → exit 0.
+
+Licensing of contributions:
+- Contributions are submitted under the license applicable to the affected
+  path as defined in `LICENSING.md` (Apache-2.0 for software/configuration,
+  CC-BY-4.0 for documentation and reference materials).
+- Contributors represent that they have the right to submit the contribution
+  under that license.
+- A contribution that introduces a new path must have its license
+  classification established in `LICENSING.md` before it can be accepted.
