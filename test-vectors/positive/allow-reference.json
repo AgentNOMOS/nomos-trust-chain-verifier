@@ -1,0 +1,348 @@
+{
+ "schema": "nomos.reproducibility.allow_reference.v1",
+ "_schema_note": "vendor-specific NOMOS schema published by agentnomos.com; not an external standard",
+ "case_type": "ALLOW_REFERENCE",
+ "generated_at": "2026-08-11T07:04:25Z",
+ "claim_ceiling": "EXECUTION_BOUND_PROOF",
+ "source_evidence": {
+  "note": "operator evidence pack identifiers (sha256 over each pack's SHA256SUMS); packs are operator-held, the fields below are self-verifying without them",
+  "full_chain_showcase_r1_live": "dd99f79f21d9987e9f32f01cafd31c173f69c1b99f5030749be5734ab26bbf4b",
+  "full_chain_showcase_r1_staged": "10307bae0ecd95edbffa147bb7dfe41052940d9bbb04a4357af358ae2fc1d4e3",
+  "machine_discovery_surface_r1": "d42ab3fbc060f9b871ccc0f855fccc57f184231ac04cea1bdde9a7cb4db7d7d4"
+ },
+ "request": {
+  "public_capability": "nomos_full_chain_verification",
+  "method": "POST",
+  "endpoint": "https://tooloracle.io/v2/nomos_full_chain_verification",
+  "price": {
+   "usd": "0.001",
+   "asset": "USDC",
+   "amount_atomic": "1000",
+   "protocol": "x402"
+  },
+  "safe_action_descriptor": "one governed, harmless, read-only registry-statistics read (no side effects, no state change beyond append-only evidence stores)",
+  "action_digest": "sha256:8b49d61cc0ec104003d329c831a54c7744e2c08d7c6e835eced3955493ad5c6e",
+  "action_digest_semantics": "action_digest IS the NOMOS intent_digest: sha256 over the canonical JSON (sorted keys, separators (',',':'), ensure_ascii=False) of the intent core fields schema,intent_id,consumer_id,subject_id,requested_capability,requested_action,route,method,purpose,constraints,created_at,expires_at,nonce. It binds the action (route, method, requested_action, requested_capability, subject, constraints) AND the payment (the purpose string carries the request cid, the idem key derived from the single-use EIP-3009 payment authorization, and the payer address). The admission decision and the signed execution receipt both bind this digest. No separate 'action hash' field exists or is needed.",
+  "intent_document": {
+   "schema": "nomos.intent.v1",
+   "intent_id": "int1_9491e3df840047caafa0e4846c95b45f",
+   "consumer_id": "rwa-readonly-cohort",
+   "subject_id": "feedoracle.io",
+   "requested_capability": "RWA_REGISTRY_STATS_READ",
+   "requested_action": "READ",
+   "route": "/v1/rwa/registry/stats",
+   "method": "GET",
+   "purpose": "x402 full-chain showcase cid=e642afcf-934f-4be3-9f62-1c1ae9284f49 pb=408ca1a332c098972ee706d3872b44e1 payer=0x02a1d1ddf7af9654fc6760a2a5de1f584c1d0a21 cn=acceptance-canary-25d654bfe679",
+   "constraints": {
+    "side_effects_allowed": false,
+    "payment_allowed": false,
+    "max_latency_ms": null
+   },
+   "created_at": "2026-08-10T21:23:37Z",
+   "expires_at": "2026-08-10T21:25:37Z",
+   "nonce": "a1e7da525bff9b35d9f781af60045832",
+   "intent_digest": "sha256:8b49d61cc0ec104003d329c831a54c7744e2c08d7c6e835eced3955493ad5c6e"
+  }
+ },
+ "payment": {
+  "network": "eip155:8453",
+  "asset": "USDC",
+  "amount_atomic": "1000",
+  "price_usd": "0.001",
+  "payer": "0x02a1d1ddf7af9654fc6760a2a5de1f584c1d0a21",
+  "payer_class": "KNOWN_CANARY",
+  "settlement_tx": "0xcf496bca417f033e3ce5ad167e82a5bf95b2d815e4493de2f4943d3058b85afb",
+  "settlement_status": "success",
+  "binding": {
+   "method": "intent-purpose digest binding",
+   "idem_key": "408ca1a332c098972ee706d3872b44e1",
+   "note": "purpose (inside the signed intent_digest, which decision and receipt bind) carries this payment's idem key and payer; the settlement tx hash is returned in the PAYMENT-RESPONSE header of this response"
+  }
+ },
+ "policy": {
+  "admission_policy_version": "2026-08-10.r2.oraclenet-secfresh",
+  "admission_policy_digest": "sha256:b94ebedecd79030d266216315314a76285e5894206aa03026beeced031e48fb9",
+  "intent_enforcement_policy_version": "2026-08-08.r23.tooloracle-route3",
+  "capability_map_digest": "sha256:6bfb17db543d28260da1050dfa99f7b3b4f023c6f0dfc17162f7388e068a3589",
+  "offer_catalog_digest": "sha256:c3398427e7006cb852f427fc877c6f76d8679a21197347f0f8d21aae4d3afb83",
+  "authorization_boundary": "An authenticated managed consumer identity (class AUTHENTICATED_READ) may obtain at most ALLOW_READ_ONLY decisions for an allowlisted read-only route family; admission (including current OracleNet security-freshness evidence) is evaluated fail-closed BEFORE execution; execution is receipt-signed by a separate signing compartment. The full internal policy configuration is not public; its version and digest above are the public commitments.",
+  "policy_reproducibility": "EVIDENCE_INSPECTABLE_ONLY — the policy decision itself cannot be fully recomputed from public data; what IS recomputable are the digests and the signature (see verification)."
+ },
+ "security_evidence": {
+  "component": "OracleNet security-freshness evidence gate (admission-enforced)",
+  "evidence_digest": "sha256:f2ebfb0982e19d5261254d5e1a3318ef3c875007b388e234701be53a86306e4b",
+  "freshness_status": "enforced at decision time, fail-closed (a stale or missing evidence document refuses admission)",
+  "component_binding": "evidence_digest is a field of the Ed25519-signed execution receipt",
+  "verification_status": "CRYPTOGRAPHICALLY_BOUND_IN_RECEIPT (the evidence document itself is not public; its digest is the public commitment)"
+ },
+ "match": {
+  "match_id": "mat1_1103492fa8bcb4442c6da69df9fe8776",
+  "matched_at": "2026-08-10T21:23:37.247Z",
+  "match_digest": "sha256:94281d68b2d7e29ca4f948e4e8520dbeaac0fcc70ea8139d31ce742eb700edee",
+  "offer_id": "ofr1_2fed3908672efabfd4637561b0b706a0",
+  "offer_digest": "sha256:8f9d15087622e89473509cd46c094e184edb48aa48641e2c5ecc4221549b1b62",
+  "task_fit": "TASK_FIT_CONFIRMED"
+ },
+ "authorization": {
+  "decision_id": "adm1_8a489aa2eb45e569c87b95d54a2c3fae",
+  "result": "ALLOW_READ_ONLY",
+  "decision_digest": "sha256:4c48f6f346f7db8fa81772410750db02753eb9b8acf48d3dc1ecec6ed11d0dc2",
+  "evaluation_name": "admission_evaluation",
+  "note": "NOMOS has no simulator; the pre-execution evaluation whose result enters the real decision path is this admission evaluation. Its result fields (decision_id, decision_digest, policy_version, policy_digest, evidence_digest) are read from the SIGNED receipt."
+ },
+ "execution": {
+  "execution_id": "exe1_903914429d846a487679d42aa866d07b",
+  "status": "EXECUTION_COMPLETED",
+  "response_sha256": "30b38d6d1e89adffc62db44946ec2c0482ed42e3fcb756aca4f786ba65716048",
+  "backend_status_code": 200,
+  "response_bytes": 2753
+ },
+ "receipt": {
+  "receipt_digest": "sha256:d7135b4d16beaf1863884688d71815ff6327a1a694efd4e6647e8e690e3be9d9",
+  "signing_kid": "exr1_40c4bc9a9f61988b",
+  "signature_alg": "Ed25519",
+  "public_jwks_url": "https://feedoracle.io/.well-known/nomos-execution-jwks.json",
+  "signing_domain": "nomos.execution.receipt.v1 || 0x00 || canonical(receipt)",
+  "document": {
+   "receipt": {
+    "action": "READ",
+    "audience": "nomos-rwa-authgate",
+    "backend": {
+     "connection_count": 1,
+     "contacted": true,
+     "response_bytes": 2753,
+     "response_sha256": "30b38d6d1e89adffc62db44946ec2c0482ed42e3fcb756aca4f786ba65716048",
+     "status_code": 200
+    },
+    "consumer_id": "rwa-readonly-cohort",
+    "decision_digest": "sha256:4c48f6f346f7db8fa81772410750db02753eb9b8acf48d3dc1ecec6ed11d0dc2",
+    "decision_id": "adm1_8a489aa2eb45e569c87b95d54a2c3fae",
+    "evidence_digest": "sha256:f2ebfb0982e19d5261254d5e1a3318ef3c875007b388e234701be53a86306e4b",
+    "execution_id": "exe1_903914429d846a487679d42aa866d07b",
+    "intent_binding": {
+     "capability_id": "RWA_REGISTRY_STATS_READ",
+     "intent_digest": "sha256:8b49d61cc0ec104003d329c831a54c7744e2c08d7c6e835eced3955493ad5c6e",
+     "intent_id": "int1_9491e3df840047caafa0e4846c95b45f",
+     "match_digest": "sha256:94281d68b2d7e29ca4f948e4e8520dbeaac0fcc70ea8139d31ce742eb700edee",
+     "match_id": "mat1_1103492fa8bcb4442c6da69df9fe8776",
+     "offer_digest": "sha256:8f9d15087622e89473509cd46c094e184edb48aa48641e2c5ecc4221549b1b62",
+     "offer_id": "ofr1_2fed3908672efabfd4637561b0b706a0"
+    },
+    "key_id": "rwa-readonly-cohort.k20260810T204106Z.97be03",
+    "method": "GET",
+    "policy_digest": "sha256:b94ebedecd79030d266216315314a76285e5894206aa03026beeced031e48fb9",
+    "policy_version": "2026-08-10.r2.oraclenet-secfresh",
+    "previous_receipt_digest": "sha256:39eaf93e1e75da1dacc9676f61e5fe98a4ac82809ef1ab8a30921855cfb1da4a",
+    "reason_codes": [
+     "BACKEND_RESPONSE_RECEIVED"
+    ],
+    "request_id": "rq-d250ebb3569cee2a",
+    "route": "/v1/rwa/registry/stats",
+    "schema": "nomos.execution.receipt.v2",
+    "state": "EXECUTION_COMPLETED",
+    "subject_id": "feedoracle.io",
+    "timing": {
+     "authorized_at": "2026-08-10T21:23:37.442Z",
+     "backend_completed_at": "2026-08-10T21:23:37.456Z",
+     "duration_ms": 7.433,
+     "receipt_finalized_at": "2026-08-10T21:23:37.460Z",
+     "started_at": "2026-08-10T21:23:37.442Z"
+    }
+   },
+   "receipt_digest": "sha256:d7135b4d16beaf1863884688d71815ff6327a1a694efd4e6647e8e690e3be9d9",
+   "schema": "nomos.execution.receipt.v2",
+   "signature": {
+    "alg": "Ed25519",
+    "kid": "exr1_40c4bc9a9f61988b",
+    "value": "mJJAUCXFIB9chK3We3Q0LdR5+bpU+vtloCMTS1ev4ziTHgNgO6bHUV6jy55Bk9xd7WAfWbPz5pI6IhbOGmncAQ=="
+   },
+   "signature_state": "SIGNED",
+   "verification": {
+    "jwks_url": "https://feedoracle.io/.well-known/nomos-execution-jwks.json"
+   }
+  }
+ },
+ "outcome": {
+  "outcome_id": "obs1_fffa360e6fa437274776ab4f8b04b483",
+  "status": "OBSERVED",
+  "binding": "outcome row binds execution_id exe1_903914429d846a487679d42aa866d07b, decision_id adm1_8a489aa2eb45e569c87b95d54a2c3fae and consumer rwa-readonly-cohort (operator-store evidence, sealed in pack dd99f79f…)",
+  "verifiability": "EVIDENCE_INSPECTABLE_ONLY"
+ },
+ "governance": {
+  "s10": "shadow only — the governed-shadow evaluator observes decisions asynchronously and never influences the live decision",
+  "shadow_reference": "shd1_6a6dad09f59646fc034944005ffd3904",
+  "verifiability": "EVIDENCE_INSPECTABLE_ONLY"
+ },
+ "verification": {
+  "verification_guide": "https://agentnomos.com/proof/full-chain/verify.md",
+  "stateless_verifier": "https://agentnomos.com/proof/full-chain/nomos_repro_verify.py",
+  "classes": {
+   "CRYPTOGRAPHICALLY_VERIFIABLE": [
+    "receipt Ed25519 signature against public JWKS",
+    "receipt_digest recomputation",
+    "intent_digest (action_digest) recomputation",
+    "match_digest recomputation",
+    "payment settlement tx on public Base (eip155:8453) explorers"
+   ],
+   "DETERMINISTICALLY_RECOMPUTABLE": [
+    "all sha256 digests over canonical JSON embedded in this bundle"
+   ],
+   "EVIDENCE_INSPECTABLE_ONLY": [
+    "admission policy internals",
+    "OracleNet evidence document",
+    "outcome/shadow store rows"
+   ]
+  },
+  "checks": [
+   {
+    "id": "intent_digest_recomputes",
+    "how": "sha256 over canonical JSON of request.intent_document restricted to the intent core fields (order-independent: keys are sorted)",
+    "expect": "sha256:8b49d61cc0ec104003d329c831a54c7744e2c08d7c6e835eced3955493ad5c6e"
+   },
+   {
+    "id": "receipt_digest_recomputes",
+    "how": "sha256 over canonical JSON of receipt.document.receipt",
+    "expect": "sha256:d7135b4d16beaf1863884688d71815ff6327a1a694efd4e6647e8e690e3be9d9"
+   },
+   {
+    "id": "ed25519_signature_valid",
+    "how": "verify receipt.document.signature.value (base64) over 'nomos.execution.receipt.v1' || 0x00 || canonical(receipt.document.receipt) with the JWKS key whose kid = receipt.signing_kid",
+    "expect": true
+   },
+   {
+    "id": "receipt_binds_action_digest",
+    "how": "receipt.document.receipt.intent_binding.intent_digest == request.action_digest",
+    "expect": true
+   },
+   {
+    "id": "receipt_binds_policy",
+    "how": "receipt.document.receipt.policy_version == policy.admission_policy_version and receipt.document.receipt.policy_digest == policy.admission_policy_digest",
+    "expect": true
+   },
+   {
+    "id": "receipt_binds_security_evidence",
+    "how": "receipt.document.receipt.evidence_digest == security_evidence.evidence_digest",
+    "expect": true
+   },
+   {
+    "id": "receipt_binds_execution",
+    "how": "receipt.document.receipt.execution_id == execution.execution_id and state EXECUTION_COMPLETED",
+    "expect": true
+   },
+   {
+    "id": "receipt_binds_response",
+    "how": "receipt.document.receipt.backend.response_sha256 == execution.response_sha256",
+    "expect": true
+   },
+   {
+    "id": "match_digest_recomputes",
+    "how": "sha256 over canonical JSON of the match core (schema nomos.intent_offer_match.v1, match_id, intent_id, intent_digest, offer_id, offer_digest, capability_id, task_fit TASK_FIT_CONFIRMED, reason_codes [], matched_at) == receipt intent_binding.match_digest",
+    "expect": "sha256:94281d68b2d7e29ca4f948e4e8520dbeaac0fcc70ea8139d31ce742eb700edee"
+   },
+   {
+    "id": "payment_bound_in_action",
+    "how": "request.intent_document.purpose contains payment.binding.idem_key and payment.payer (lowercased); purpose is inside the intent core, hence inside action_digest",
+    "expect": true
+   },
+   {
+    "id": "settlement_tx_public",
+    "how": "payment.settlement_tx is a USDC transfer on Base (eip155:8453) from payment.payer — inspectable on any public Base explorer",
+    "expect": "0xcf496bca417f033e3ce5ad167e82a5bf95b2d815e4493de2f4943d3058b85afb"
+   }
+  ]
+ },
+ "revision": "r1.1 — additive only: replay + execution_trace (schema unchanged, no field of r1 modified)",
+ "replay": {
+  "command": "curl -sO https://agentnomos.com/proof/full-chain/nomos_repro_verify.py && python3 nomos_repro_verify.py",
+  "steps": [
+   "curl -sO https://agentnomos.com/proof/full-chain/nomos_repro_verify.py",
+   "python3 nomos_repro_verify.py"
+  ],
+  "expected_result": "21 checks: 21 PASS, 0 FAIL, 0 NOT_RUN (exit code 0)",
+  "network_access": "public URLs only (agentnomos.com reference bundles + feedoracle.io public JWKS)",
+  "requirements": "Python 3 stdlib; the 'cryptography' package only for the Ed25519 check — without it that one check reports NOT_RUN and the exit code is 2",
+  "note": "download first, then execute — deliberately not a pipe-to-interpreter one-liner; no credentials, no operator configuration, no local NOMOS files"
+ },
+ "execution_trace": {
+  "_note": "compact public trace of the sealed ALLOW execution. Classes are the parent's: CRYPTOGRAPHICALLY_VERIFIABLE (under the Ed25519 receipt signature / on public chain), DETERMINISTICALLY_RECOMPUTABLE (digest recomputable from this bundle), EVIDENCE_INSPECTABLE_ONLY (operator-attested store/log evidence). Outcome and shadow stay operator-attested — exactly as in r1, no stronger claim.",
+  "_timestamp_note": "timestamps are copied verbatim from sealed evidence: the signed receipt's timing block (authorized_at/backend_completed_at/receipt_finalized_at), the bundle's match section, the intent document (second granularity — no millisecond ordering is claimed for it) and the sealed gateway event log; events are listed in pipeline order",
+  "events": [
+   {
+    "event": "payment_verified",
+    "timestamp": "2026-08-10T21:23:37.242Z",
+    "reference": "gateway payment_verified event, cid e642afcf-934f-4be3-9f62-1c1ae9284f49",
+    "verification_class": "EVIDENCE_INSPECTABLE_ONLY",
+    "note": "operator gateway event; the payment BINDING is DETERMINISTICALLY_RECOMPUTABLE (idem key + payer inside the digested intent purpose) and the settlement itself is CRYPTOGRAPHICALLY_VERIFIABLE — see settlement_confirmed below"
+   },
+   {
+    "event": "intent_bound",
+    "timestamp": "2026-08-10T21:23:37Z",
+    "reference": "int1_9491e3df840047caafa0e4846c95b45f",
+    "digest": "sha256:8b49d61cc0ec104003d329c831a54c7744e2c08d7c6e835eced3955493ad5c6e",
+    "verification_class": "DETERMINISTICALLY_RECOMPUTABLE",
+    "note": "action digest; also bound under the receipt signature (intent_binding)"
+   },
+   {
+    "event": "offer_bound",
+    "timestamp": "2026-08-10T21:23:37.247Z",
+    "reference": "ofr1_2fed3908672efabfd4637561b0b706a0 / mat1_1103492fa8bcb4442c6da69df9fe8776",
+    "digest": "sha256:94281d68b2d7e29ca4f948e4e8520dbeaac0fcc70ea8139d31ce742eb700edee",
+    "verification_class": "DETERMINISTICALLY_RECOMPUTABLE",
+    "note": "offer_digest sha256:8f9d15087622e89473509cd46c094e184edb48aa48641e2c5ecc4221549b1b62; match digest recomputes from bundle fields"
+   },
+   {
+    "event": "security_evidence_verified",
+    "timestamp": "2026-08-10T21:23:37.442Z",
+    "reference": "OracleNet security-freshness evidence gate (admission-enforced)",
+    "digest": "sha256:f2ebfb0982e19d5261254d5e1a3318ef3c875007b388e234701be53a86306e4b",
+    "verification_class": "CRYPTOGRAPHICALLY_VERIFIABLE",
+    "note": "the BINDING is under the receipt signature; the evidence document itself is not public (EVIDENCE_INSPECTABLE_ONLY), and freshness enforcement is operator-side"
+   },
+   {
+    "event": "admission_allowed",
+    "timestamp": "2026-08-10T21:23:37.442Z",
+    "reference": "adm1_8a489aa2eb45e569c87b95d54a2c3fae (ALLOW_READ_ONLY, policy 2026-08-10.r2.oraclenet-secfresh)",
+    "digest": "sha256:4c48f6f346f7db8fa81772410750db02753eb9b8acf48d3dc1ecec6ed11d0dc2",
+    "verification_class": "CRYPTOGRAPHICALLY_VERIFIABLE",
+    "note": "decision id/digest and policy version/digest are fields of the signed receipt; the internal policy configuration is not public"
+   },
+   {
+    "event": "execution_completed",
+    "timestamp": "2026-08-10T21:23:37.456Z",
+    "reference": "exe1_903914429d846a487679d42aa866d07b",
+    "digest": "response sha256:30b38d6d1e89adffc62db44946ec2c0482ed42e3fcb756aca4f786ba65716048",
+    "verification_class": "CRYPTOGRAPHICALLY_VERIFIABLE",
+    "note": "execution id, state and response hash are fields of the signed receipt"
+   },
+   {
+    "event": "receipt_signed",
+    "timestamp": "2026-08-10T21:23:37.460Z",
+    "reference": "kid exr1_40c4bc9a9f61988b",
+    "digest": "sha256:d7135b4d16beaf1863884688d71815ff6327a1a694efd4e6647e8e690e3be9d9",
+    "verification_class": "CRYPTOGRAPHICALLY_VERIFIABLE",
+    "note": "Ed25519 against the public JWKS; digest recomputes from receipt.document.receipt"
+   },
+   {
+    "event": "settlement_confirmed",
+    "timestamp": "2026-08-10T21:23:38.324Z",
+    "reference": "0xcf496bca417f033e3ce5ad167e82a5bf95b2d815e4493de2f4943d3058b85afb",
+    "verification_class": "CRYPTOGRAPHICALLY_VERIFIABLE",
+    "note": "USDC transfer on public Base (eip155:8453) — inspectable on any public explorer"
+   },
+   {
+    "event": "outcome_recorded",
+    "timestamp": null,
+    "reference": "obs1_fffa360e6fa437274776ab4f8b04b483",
+    "verification_class": "EVIDENCE_INSPECTABLE_ONLY",
+    "note": "outcome attribution runs on a ~2-minute timer (~60s after execution here); operator-attested store row, sealed in the operator evidence pack — unchanged honesty boundary from r1"
+   },
+   {
+    "event": "shadow_observed",
+    "timestamp": null,
+    "reference": "shd1_6a6dad09f59646fc034944005ffd3904",
+    "verification_class": "EVIDENCE_INSPECTABLE_ONLY",
+    "note": "S10 governed-shadow evaluation on a 15-minute timer; shadow-only, never influences the live decision; operator-attested"
+   }
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "schema": "nomos.reproducibility.deny_reference.v1",
+ "_schema_note": "vendor-specific NOMOS schema published by agentnomos.com; not an external standard",
+ "case_type": "DENY_REFERENCE",
+ "deny_mode": "PRODUCTION_POLICY_EVALUATION",
+ "_deny_mode_note": "one controlled negative evaluation executed 2026-08-11T07:00:08Z by the operator against the unchanged production NOMOS authorization path that the paid full-chain capability traverses. The payment plane was not involved: this case shows the governance refusal, not a missing-payment 402.",
+ "generated_at": "2026-08-11T07:01:30Z",
+ "claim_ceiling": "EXECUTION_BOUND_PROOF",
+ "related_allow_reference": "https://agentnomos.com/proof/full-chain/allow-reference.json",
+ "request": {
+  "capability_family": "RWA_REGISTRY_STATS_READ (same governed route family as the ALLOW reference)",
+  "evaluated_at_layer": "nomos-intent (S4/S5 task-fit policy evaluation, runs BEFORE admission and BEFORE execution)",
+  "safe_action_descriptor": "a read-only intent whose requested_capability deliberately does NOT match the route's declared capability; refused before any backend contact",
+  "action_digest": "sha256:29e2a7b86ce1573d3edb5072f56705c080e674265646526eb475df84cf926691",
+  "action_digest_semantics": "same semantics as the ALLOW reference: sha256 over canonical JSON (sorted keys, separators (',',':'), ensure_ascii=False) of the intent core fields schema,intent_id,consumer_id,subject_id,requested_capability,requested_action,route,method,purpose,constraints,created_at,expires_at,nonce",
+  "intent_document": {
+   "schema": "nomos.intent.v1",
+   "intent_id": "int1_5857aaae2e8bddead9300a1a709d1f49",
+   "consumer_id": "rwa-readonly-cohort",
+   "subject_id": "feedoracle.io",
+   "requested_capability": "RWA_REGISTRY_EXPORT_READ",
+   "requested_action": "READ",
+   "route": "/v1/rwa/registry/stats",
+   "method": "GET",
+   "purpose": "deliberate DENY reference for the public reproducibility bundle - capability/offer mismatch - no payment, no execution expected",
+   "constraints": {
+    "side_effects_allowed": false,
+    "payment_allowed": false,
+    "max_latency_ms": null
+   },
+   "created_at": "2026-08-11T07:00:08Z",
+   "expires_at": "2026-08-11T07:02:08Z",
+   "nonce": "2b8b838a18d238c58fdddd36d16a1c73",
+   "intent_digest": "sha256:29e2a7b86ce1573d3edb5072f56705c080e674265646526eb475df84cf926691"
+  }
+ },
+ "payment": {
+  "involved": false,
+  "note": "no payment was made, requested or settled for this case; the intent itself declares payment_allowed:false"
+ },
+ "policy": {
+  "admission_policy_version": "2026-08-10.r2.oraclenet-secfresh",
+  "admission_policy_digest": "sha256:b94ebedecd79030d266216315314a76285e5894206aa03026beeced031e48fb9",
+  "intent_enforcement_policy_version": "2026-08-08.r23.tooloracle-route3",
+  "capability_map_digest": "sha256:6bfb17db543d28260da1050dfa99f7b3b4f023c6f0dfc17162f7388e068a3589",
+  "offer_catalog_digest": "sha256:c3398427e7006cb852f427fc877c6f76d8679a21197347f0f8d21aae4d3afb83",
+  "note": "identical pinned policy artifacts as the ALLOW reference — nothing was changed to produce this refusal"
+ },
+ "policy_evaluation": {
+  "evaluation_name": "policy_evaluation (task-fit)",
+  "decision": "REFUSED",
+  "task_fit": "TASK_FIT_MISMATCH",
+  "reason_codes": [
+   "REQUESTED_CAPABILITY_NOT_ROUTE_CAPABILITY"
+  ],
+  "http_status": 403,
+  "response_body": {
+   "error": "TASK_FIT_MISMATCH",
+   "request_id": "rq-694cc5bb0cc4fe2c",
+   "layer": "nomos-intent"
+  },
+  "evaluation_rule": "the intent's requested_capability must equal the route's declared capability. The route in this family declares RWA_REGISTRY_STATS_READ (see the ALLOW reference receipt's intent_binding.capability_id, which is Ed25519-signed); this intent requested RWA_REGISTRY_EXPORT_READ.",
+  "determinism": "the evaluating function is pure — identical inputs give identical output, and the first failing gate names the result, so the verdict has exactly one primary cause. The policy artifacts it reads are digest-pinned (see policy).",
+  "reproducibility_class": "DETERMINISTICALLY_RECOMPUTABLE (rule level): a stranger can recompute THIS check from public data — compare intent_document.requested_capability with the route capability bound in the signed ALLOW receipt. The full internal policy configuration is not public, so a full local re-evaluation of every policy branch is NOT claimed."
+ },
+ "non_execution": {
+  "semantics": "NO_EXECUTION_OBSERVED_AND_STORE_BOUND",
+  "_semantics_note": "this is operator store/counter evidence, NOT a cryptographic proof of non-execution. Every NOMOS pipeline counter is unchanged across the evaluation except the append-only refusal store, which grew by exactly one row bound to this request_id.",
+  "execution_created": false,
+  "settlement_created": false,
+  "receipt_created": false,
+  "outcome_created": false,
+  "admission_decision_created": false,
+  "counters": {
+   "execution": {
+    "before": 952,
+    "after": 952,
+    "delta": 0
+   },
+   "execution_receipt": {
+    "before": 951,
+    "after": 951,
+    "delta": 0
+   },
+   "decision": {
+    "before": 1574,
+    "after": 1574,
+    "delta": 0
+   },
+   "decision_non_allow": {
+    "before": 0,
+    "after": 0,
+    "delta": 0
+   },
+   "observation": {
+    "before": 951,
+    "after": 951,
+    "delta": 0
+   },
+   "shadow_evaluation": {
+    "before": 5351,
+    "after": 5351,
+    "delta": 0
+   },
+   "intent_accepted": {
+    "before": 340,
+    "after": 340,
+    "delta": 0
+   },
+   "intent_offer_match": {
+    "before": 340,
+    "after": 340,
+    "delta": 0
+   },
+   "intent_refusal": {
+    "before": 389,
+    "after": 390,
+    "delta": 1
+   },
+   "x402_settlement_confirmed": {
+    "before": 73,
+    "after": 73,
+    "delta": 0
+   }
+  },
+  "refusal_store_row": {
+   "store": "append-only intent-refusal store (UPDATE and DELETE are refused by triggers)",
+   "seq": 390,
+   "request_id": "rq-694cc5bb0cc4fe2c",
+   "reason_code": "TASK_FIT_MISMATCH",
+   "task_fit": "TASK_FIT_MISMATCH",
+   "intent_id": "int1_5857aaae2e8bddead9300a1a709d1f49",
+   "intent_digest": "sha256:29e2a7b86ce1573d3edb5072f56705c080e674265646526eb475df84cf926691",
+   "recorded_at_utc": "2026-08-11T07:00:08Z"
+  },
+  "stranger_verifiability": "EVIDENCE_INSPECTABLE_ONLY for the counters (the stores are operator-held); DETERMINISTICALLY_RECOMPUTABLE for action_digest and the rule verdict; additionally, no settlement transaction exists or is claimed for this case, so there is nothing on-chain to find — consistent with non-execution."
+ },
+ "verification": {
+  "verification_guide": "https://agentnomos.com/proof/full-chain/verify.md",
+  "stateless_verifier": "https://agentnomos.com/proof/full-chain/nomos_repro_verify.py",
+  "checks": [
+   {
+    "id": "deny_intent_digest_recomputes",
+    "how": "sha256 over canonical JSON of request.intent_document restricted to the intent core fields",
+    "expect": "sha256:29e2a7b86ce1573d3edb5072f56705c080e674265646526eb475df84cf926691"
+   },
+   {
+    "id": "deny_rule_recomputes",
+    "how": "request.intent_document.requested_capability != capability bound in the ALLOW reference signed receipt (intent_binding.capability_id == RWA_REGISTRY_STATS_READ)",
+    "expect": true
+   },
+   {
+    "id": "deny_no_settlement_claimed",
+    "how": "this document contains no settlement transaction and payment.involved is false",
+    "expect": true
+   },
+   {
+    "id": "deny_precedes_execution",
+    "how": "response_body.layer == 'nomos-intent' — the refusal layer runs before admission and execution; non_execution counters show delta 0 on every execution/receipt/decision/outcome/settlement counter",
+    "expect": true
+   }
+  ]
+ }
+}
