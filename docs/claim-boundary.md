@@ -24,8 +24,13 @@ reportable bug ([SECURITY.md](../SECURITY.md)).
    checks including the Ed25519 receipt signature against a public JWKS.
 4. **Signed receipts.** Every execution produces an Ed25519-signed receipt
    verifiable against the public JWKS.
-5. **Settlement direction.** Inbound paid settlement is supported. NOMOS does
-   not hold or exercise autonomous outbound-wallet authority.
+5. **Settlement direction.** Inbound paid settlement is supported. AgentNOMOS does
+   not hold **unrestricted** autonomous outbound-wallet authority. For Virtuals ACP,
+   outbound actions are constrained by an operator-selected ACP-specific signer policy
+   and the funds available to the agent wallet; individual purchase runs can
+   additionally be bounded by operator-defined provider, offering and value
+   constraints. Once those conditions are established, permitted ACP transactions can
+   execute without a per-transaction human approval prompt.
 6. **Refusal evidence.** The public bundle includes a real production DENY
    (HTTP 403, `TASK_FIT_MISMATCH`) in which only the append-only refusal store
    advanced and every execution counter stayed at zero.
@@ -47,7 +52,11 @@ reportable bug ([SECURITY.md](../SECURITY.md)).
   configuration is not public. You can verify its version and digest
   commitments and recompute the published decision rules; you cannot re-run
   the policy. The verifier labels these classes explicitly.
-- **No autonomous outbound-wallet authority**, and no implication of it.
+- **No _unrestricted_ autonomous outbound-wallet authority**, and no implication of it.
+  Bounded outbound Virtuals ACP purchases do occur; they are evidenced under the separate
+  `nomos.acp.purchase.receipt.v1` family. The technical controls are the ACP-specific signer
+  policy, the available wallet balance and the ACP contract scope; the provider, offering and
+  value ceiling of a given run are operator-defined and are **not** platform-enforced.
 - **No agent attribution from traffic.** We never present an IP address, user
   agent or wallet as proof that a request came from an "AI agent", and never
   present unattributed traffic as buyers.

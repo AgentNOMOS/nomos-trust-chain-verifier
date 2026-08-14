@@ -68,7 +68,7 @@ If you want to exercise the live route rather than the reference evidence:
 - Invocation: `POST https://tooloracle.io/v2/nomos_full_chain_verification` (x402; an unpaid POST returns an HTTP 402 payment challenge)
 - Price: **$0.001 USDC** · Network: **Base Mainnet (`eip155:8453`)**
 - Underlying safe action: one governed, read-only registry-statistics read
-- Settlement semantics: **inbound settlement supported; NOMOS holds no autonomous outbound-wallet authority**
+- Settlement semantics: **inbound settlement supported; AgentNOMOS holds no _unrestricted_ autonomous outbound-wallet authority** (Virtuals ACP outbound actions are bounded by an ACP-specific signer policy, available balance and per-run operator constraints — see [claim-boundary](docs/claim-boundary.md))
 
 Details: [`docs/live-capability.md`](docs/live-capability.md). This is optional
 and costs real (if tiny) money; nothing in this repository requires it.

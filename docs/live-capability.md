@@ -14,15 +14,16 @@
 | Network | Base Mainnet, `eip155:8453` |
 | Underlying safe action | one governed, harmless, read-only registry-statistics read (no side effects; only append-only evidence stores grow) |
 | Receipt | Ed25519-signed, kid published in the public JWKS `https://feedoracle.io/.well-known/nomos-execution-jwks.json` |
-| Settlement semantics | **inbound supported = true; autonomous outbound = false** (machine-readable on the discovery surfaces) |
+| Settlement semantics | **inbound supported = true; unrestricted autonomous outbound = false** (machine-readable on the discovery surfaces). Bounded outbound Virtuals ACP purchases do occur — see the separate ACP purchase-receipt family. |
 
 ## The flow you will experience
 
 1. `POST` the endpoint without payment → **HTTP 402** with x402 payment
    requirements (price, asset, network, pay-to).
 2. Construct and sign the x402 payment payload with **your** wallet — NOMOS
-   never holds or spends your keys; there is no outbound-wallet authority on
-   our side.
+   never holds or spends your keys, and has no authority over your wallet.
+   (AgentNOMOS does hold its own bounded Virtuals ACP agent wallet; that is a
+   separate surface and is never used to spend yours.)
 3. Retry with the payment header → the Trust Chain runs: intent bound, offer
    matched, security evidence checked, authorization decided, execution
    performed, receipt signed, settlement confirmed, outcome recorded.
