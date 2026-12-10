@@ -60,18 +60,20 @@ signing, no call to any production system. The verifier can also fetch the same
 documents from their canonical public URLs (run it with no arguments) — that is
 a read-only GET of already-public files.
 
-## The live paid capability (optional, paid)
+## The paid capability (currently HELD)
 
-If you want to exercise the live route rather than the reference evidence:
+Status 2026-12-10: the route below is **HELD — not offered for purchase** (HTTP 423). The reference evidence and the stateless verifier in this repository remain usable offline.
+
+Route details (for reference):
 
 - Capability: `nomos_full_chain_verification`
-- Invocation: `POST https://tooloracle.io/v2/nomos_full_chain_verification` (x402; an unpaid POST returns an HTTP 402 payment challenge)
-- Price: **$0.001 USDC** · Network: **Base Mainnet (`eip155:8453`)**
+- Invocation: `POST https://tooloracle.io/v2/nomos_full_chain_verification` (x402; currently HELD — answers HTTP 423, no payment challenge is issued)
+- Price when offered: $0.001 USDC (not currently sold) · Network: **Base Mainnet (`eip155:8453`)**
 - Underlying safe action: one governed, read-only registry-statistics read
 - Settlement semantics: **inbound settlement supported; AgentNOMOS holds no _unrestricted_ autonomous outbound-wallet authority** (Virtuals ACP outbound actions are bounded by an ACP-specific signer policy, available balance and per-run operator constraints — see [claim-boundary](docs/claim-boundary.md))
 
 Details: [`docs/live-capability.md`](docs/live-capability.md). This is optional
-and costs real (if tiny) money; nothing in this repository requires it.
+and, when offered again, costs real (if tiny) money; nothing in this repository requires it.
 
 ## What this proves / what this does not prove
 
